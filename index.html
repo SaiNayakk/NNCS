@@ -2,611 +2,521 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>NNCS — Nitish Nayak Consultancy Services</title>
   <meta name="description" content="NNCS provides professional consultancy services to help businesses streamline operations and grow." />
-  <meta name="theme-color" content="#060818" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <meta name="theme-color" content="#09090f" />
+  <meta property="og:title" content="NNCS — Nitish Nayak Consultancy Services" />
+  <meta property="og:description" content="Strategic guidance, operational clarity, and practical technology advisory across India." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='18' fill='white'%3EN%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #060818;
-      --bg2: #0d1128;
-      --fg: #eef0f8;
-      --muted: #8892aa;
-      --purple: #7c3aed;
-      --cyan: #06b6d4;
-      --pink: #ec4899;
-      --grad: linear-gradient(135deg, var(--purple), var(--cyan));
-      --grad2: linear-gradient(135deg, var(--pink), var(--purple));
-      --stroke: rgba(255,255,255,0.07);
-      --radius: 18px;
-      --glass: rgba(255,255,255,0.04);
+      --bg: #09090f;
+      --surface: #11121c;
+      --surface-hover: #171826;
+      --fg: #f4f4f7;
+      --muted: #9499ad;
+      --accent: #7c3aed;
+      --accent-soft: #a78bfa;
+      --accent-tint: rgba(124, 58, 237, 0.14);
+      --stroke: rgba(255, 255, 255, 0.08);
+      --stroke-strong: rgba(255, 255, 255, 0.16);
+      --radius: 16px;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
     body {
-      font-family: 'Inter', ui-sans-serif, system-ui;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--fg);
-      line-height: 1.65;
+      line-height: 1.6;
       overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
     img { display: block; max-width: 100%; }
+    :focus-visible {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 2px;
+    }
 
     /* ── Scroll progress ── */
     #progress {
-      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
-      background: var(--grad); z-index: 200;
-      transition: width .1s linear;
-      box-shadow: 0 0 12px var(--cyan);
-    }
-
-    /* ── Background orbs ── */
-    .orbs {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
-    }
-    .orb {
-      position: absolute; border-radius: 50%;
-      filter: blur(80px); opacity: .18;
-      animation: drift 18s ease-in-out infinite alternate;
-    }
-    .orb1 { width: 600px; height: 600px; background: var(--purple); top: -10%; left: -15%; animation-duration: 20s; }
-    .orb2 { width: 500px; height: 500px; background: var(--cyan); bottom: 10%; right: -10%; animation-duration: 26s; animation-delay: -8s; }
-    .orb3 { width: 350px; height: 350px; background: var(--pink); top: 50%; left: 40%; animation-duration: 22s; animation-delay: -4s; }
-    @keyframes drift {
-      from { transform: translate(0, 0) scale(1); }
-      to   { transform: translate(40px, -60px) scale(1.08); }
+      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      background: var(--accent-soft); z-index: 200;
+      transition: width 100ms linear;
     }
 
     /* ── Layout ── */
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 1; }
 
     /* ── Nav ── */
     header {
       position: sticky; top: 0; z-index: 100;
-      backdrop-filter: blur(18px) saturate(180%);
-      -webkit-backdrop-filter: blur(18px) saturate(180%);
-      background: rgba(6,8,24,0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(9, 9, 15, 0.85);
       border-bottom: 1px solid var(--stroke);
-      transition: box-shadow .3s;
+      padding-top: env(safe-area-inset-top);
+      transition: border-color 200ms var(--ease-out);
     }
-    header.scrolled { box-shadow: 0 4px 40px rgba(0,0,0,.5); }
+    header.scrolled { border-bottom-color: var(--stroke-strong); }
     nav {
       display: flex; align-items: center; justify-content: space-between;
-      padding: .9rem 0;
+      gap: 1rem; padding: 0.85rem 0;
     }
     .brand {
       font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700; font-size: 1.35rem; letter-spacing: -.02em;
+      font-weight: 700; font-size: 1.3rem; letter-spacing: -0.02em;
+      display: inline-flex; align-items: center; min-height: 44px;
     }
-    .brand span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .nav-links { display: flex; gap: 2rem; }
+    .brand span { color: var(--accent-soft); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
     .nav-links a {
-      font-size: .9rem; font-weight: 500; color: var(--muted);
-      transition: color .2s;
-      position: relative;
+      font-size: 0.9rem; font-weight: 500; color: var(--muted);
+      padding: 0.4rem 0; position: relative;
+      transition: color 180ms ease;
     }
     .nav-links a::after {
-      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
-      height: 2px; background: var(--grad); border-radius: 2px;
-      transform: scaleX(0); transition: transform .25s;
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 1.5px; background: var(--accent-soft);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 200ms var(--ease-out);
     }
-    .nav-links a:hover { color: var(--fg); }
-    .nav-links a:hover::after { transform: scaleX(1); }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-links a:hover { color: var(--fg); }
+      .nav-links a:hover::after { transform: scaleX(1); }
+    }
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
     .btn {
-      display: inline-flex; align-items: center; gap: .5rem;
-      padding: .6rem 1.3rem; border-radius: 999px;
-      font-weight: 700; font-size: .88rem; cursor: pointer; border: none;
-      background: var(--grad); color: #fff;
-      box-shadow: 0 4px 20px rgba(124,58,237,.4);
-      transition: transform .2s, box-shadow .2s, opacity .2s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 40px; padding: 0.55rem 1.2rem; border-radius: 999px;
+      font-weight: 600; font-size: 0.88rem; cursor: pointer; border: none;
+      background: var(--accent); color: #fff;
+      transition: transform 150ms var(--ease-out), background 180ms ease;
     }
-    .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 36px rgba(124,58,237,.65), 0 0 0 1px rgba(255,255,255,.15); }
-    .btn:active { transform: translateY(0); }
-    @media (max-width: 640px) { .nav-links { display: none; } }
+    .btn:active { transform: scale(0.97); }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      min-height: 40px; padding: 0.55rem 1.2rem; border-radius: 999px;
+      font-weight: 500; font-size: 0.88rem; cursor: pointer;
+      background: transparent; border: 1px solid var(--stroke-strong); color: var(--fg);
+      transition: border-color 180ms ease, background 180ms ease, transform 150ms var(--ease-out);
+    }
+    .btn-outline:active { transform: scale(0.97); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: #6d28d9; }
+      .btn-outline:hover { background: var(--surface); border-color: rgba(255, 255, 255, 0.28); }
+    }
+    .nav-toggle {
+      display: none; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--stroke); cursor: pointer;
+    }
+    .mobile-drawer {
+      display: none; flex-direction: column; gap: 0.25rem;
+      padding: 0.5rem 0 1rem; border-top: 1px solid var(--stroke);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      padding: 0.7rem 0.5rem; font-size: 0.95rem; font-weight: 500; color: var(--muted);
+      border-radius: 8px;
+    }
+    .mobile-drawer a:active { background: var(--surface); color: var(--fg); }
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: inline-flex; }
+      .nav-cta-desktop { display: none; }
+    }
 
     /* ── Hero ── */
     .hero {
-      min-height: 90vh; display: flex; align-items: center;
-      padding: 5rem 0 4rem;
+      min-height: 82svh; display: flex; align-items: center;
+      padding: 4.5rem 0 3.5rem;
     }
-    .hero-inner { max-width: 750px; }
+    .hero-inner { max-width: 740px; }
     .hero-badge {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: rgba(124,58,237,.15); border: 1px solid rgba(124,58,237,.3);
-      padding: .35rem .9rem; border-radius: 999px;
-      font-size: .8rem; font-weight: 600; color: #a78bfa;
-      margin-bottom: 1.5rem;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--accent-tint); border: 1px solid rgba(167, 139, 250, 0.28);
+      padding: 0.35rem 0.85rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 600; color: var(--accent-soft);
+      margin-bottom: 1.4rem;
     }
     .hero-badge .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #a78bfa;
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: .5; transform: scale(.8); }
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent-soft);
     }
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.6rem, 6vw, 4.2rem);
-      line-height: 1.1; font-weight: 700; letter-spacing: -.03em;
-      margin-bottom: 1.2rem;
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      line-height: 1.1; font-weight: 700; letter-spacing: -0.03em;
+      text-wrap: balance; margin-bottom: 1.2rem;
     }
-    .grad-text { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .accent-text { color: var(--accent-soft); }
     .hero p {
-      color: var(--muted); font-size: 1.1rem; max-width: 560px;
-      margin-bottom: 2rem;
+      color: var(--muted); font-size: 1.08rem; max-width: 560px;
+      text-wrap: pretty; margin-bottom: 2rem;
     }
-    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn-outline {
-      display: inline-flex; align-items: center; gap: .5rem;
-      padding: .6rem 1.3rem; border-radius: 999px;
-      font-weight: 600; font-size: .88rem; cursor: pointer;
-      background: transparent;
-      border: 1px solid var(--stroke);
-      color: var(--fg);
-      transition: border-color .2s, background .2s;
-    }
-    .btn-outline:hover { border-color: rgba(255,255,255,.25); background: var(--glass); }
+    .hero-actions { display: flex; gap: 0.85rem; flex-wrap: wrap; }
 
     /* ── Stats ── */
     .stats {
       display: grid; grid-template-columns: repeat(4, 1fr);
       gap: 1px; background: var(--stroke);
       border: 1px solid var(--stroke); border-radius: var(--radius);
-      overflow: hidden; margin-top: 4rem;
+      overflow: hidden; margin-top: 3.5rem;
     }
-    @media (max-width: 600px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
-    }
-    .stat {
-      background: var(--bg); padding: 1.5rem;
-      text-align: center;
-    }
+    @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    .stat { background: var(--surface); padding: 1.4rem; text-align: center; }
     .stat-num {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem; font-weight: 700;
-      background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      font-size: 2rem; font-weight: 700; color: var(--fg);
+      font-variant-numeric: tabular-nums;
     }
-    .stat-label { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.06em; }
 
-    /* ── Section shared ── */
-    section { padding: 5rem 0; content-visibility: auto; }
+    /* ── Sections ── */
+    section { padding: 4.5rem 0; }
     .section-eyebrow {
-      font-size: .75rem; font-weight: 700; letter-spacing: .12em;
-      text-transform: uppercase; color: #a78bfa;
-      margin-bottom: .6rem;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent-soft); margin-bottom: 0.55rem;
     }
     h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
-      font-weight: 700; letter-spacing: -.025em;
-      margin-bottom: .75rem;
+      font-size: clamp(1.75rem, 3.8vw, 2.35rem);
+      font-weight: 700; letter-spacing: -0.025em;
+      text-wrap: balance; margin-bottom: 0.7rem;
     }
-    .section-sub { color: var(--muted); max-width: 520px; }
+    .section-sub { color: var(--muted); max-width: 520px; text-wrap: pretty; }
 
     /* ── Services ── */
     .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5px; background: var(--stroke);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px; background: var(--stroke);
       border: 1px solid var(--stroke); border-radius: var(--radius);
-      overflow: hidden; margin-top: 2.5rem;
+      overflow: hidden; margin-top: 2.2rem;
     }
     .service-card {
-      background: var(--bg);
-      padding: 2rem 1.8rem;
-      transition: background .25s;
-      cursor: default;
+      background: var(--surface); padding: 2rem 1.75rem;
+      transition: background 180ms ease, transform 200ms var(--ease-out);
     }
-    .service-card:hover { background: var(--bg2); box-shadow: inset 0 0 60px rgba(124,58,237,.08); }
+    @media (hover: hover) and (pointer: fine) {
+      .service-card:hover { background: var(--surface-hover); }
+      .service-card:hover .arrow { transform: translateX(4px); }
+    }
     .service-icon {
-      width: 48px; height: 48px; border-radius: 12px;
+      width: 42px; height: 42px; border-radius: 10px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem; margin-bottom: 1.2rem;
+      margin-bottom: 1.15rem; background: var(--accent-tint); color: var(--accent-soft);
+      border: 1px solid rgba(167, 139, 250, 0.2);
     }
     .service-card h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.1rem; font-weight: 700;
-      margin-bottom: .5rem;
+      font-size: 1.08rem; font-weight: 700; margin-bottom: 0.5rem;
     }
-    .service-card p { color: var(--muted); font-size: .92rem; }
+    .service-card p { color: var(--muted); font-size: 0.92rem; text-wrap: pretty; }
     .arrow {
-      display: inline-block; margin-top: 1rem;
-      font-size: .85rem; color: #a78bfa;
-      font-weight: 600;
-      transition: transform .2s;
+      display: inline-block; margin-top: 1rem; font-size: 0.85rem;
+      color: var(--accent-soft); font-weight: 600; transition: transform 180ms var(--ease-out);
     }
-    .service-card:hover .arrow { transform: translateX(4px); }
 
     /* ── About ── */
     .about-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 3rem; align-items: center;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
     }
-    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
-    .about-text p { color: var(--muted); margin-bottom: 1rem; }
-    .value-list { list-style: none; display: flex; flex-direction: column; gap: .6rem; margin-top: 1.2rem; }
-    .value-list li {
-      display: flex; align-items: center; gap: .75rem;
-      font-size: .92rem;
-    }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: 2rem; } }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; text-wrap: pretty; }
+    .value-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1.25rem; }
+    .value-list li { display: flex; align-items: center; gap: 0.75rem; font-size: 0.92rem; }
     .value-list li::before {
-      content: ''; width: 8px; height: 8px; border-radius: 50%;
-      background: var(--grad); flex-shrink: 0;
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent-soft); flex-shrink: 0;
     }
     .about-card {
-      background: var(--glass);
-      border: 1px solid var(--stroke);
-      border-radius: var(--radius);
-      padding: 2rem;
+      background: var(--surface); border: 1px solid var(--stroke);
+      border-radius: var(--radius); padding: 2rem;
     }
     .about-card-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700; font-size: 1.1rem;
-      margin-bottom: 1rem; color: var(--fg);
+      font-weight: 700; font-size: 1.05rem; margin-bottom: 1rem;
     }
-    .tag-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .tag {
-      background: rgba(124,58,237,.15);
-      border: 1px solid rgba(124,58,237,.2);
-      color: #c4b5fd; font-size: .78rem; font-weight: 600;
-      padding: .3rem .75rem; border-radius: 999px;
+      background: var(--bg); border: 1px solid var(--stroke);
+      color: var(--fg); font-size: 0.78rem; font-weight: 500;
+      padding: 0.3rem 0.75rem; border-radius: 999px;
+      transition: border-color 160ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .tag:hover { border-color: var(--accent-soft); }
     }
 
     /* ── Gallery ── */
-    .gallery-grid {
-      columns: 3; column-gap: 1rem;
-      margin-top: 2.5rem;
-    }
+    .gallery-grid { columns: 3; column-gap: 1rem; margin-top: 2.2rem; }
     @media (max-width: 900px) { .gallery-grid { columns: 2; } }
-    @media (max-width: 500px) { .gallery-grid { columns: 2; } }
     .gal-item {
-      break-inside: avoid;
-      margin-bottom: 1rem;
-      border-radius: 12px; overflow: hidden;
-      cursor: pointer; position: relative;
+      display: block; width: 100%; text-align: left; background: var(--surface);
+      border: 1px solid var(--stroke); padding: 0;
+      break-inside: avoid; margin-bottom: 1rem; border-radius: 12px;
+      overflow: hidden; cursor: pointer; position: relative;
+      transition: border-color 180ms ease, transform 200ms var(--ease-out);
     }
     .gal-item img {
       width: 100%; display: block;
-      filter: blur(10px); transform: scale(1.04);
-      transition: filter .4s ease, transform .4s ease;
+      filter: blur(8px); transform: scale(1.03);
+      transition: filter 350ms var(--ease-out), transform 250ms var(--ease-out);
     }
     .gal-item img.loaded { filter: none; transform: none; }
     .gal-overlay {
-      position: absolute; inset: 0;
-      background: rgba(6,8,24,.55);
-      opacity: 0; transition: opacity .25s;
+      position: absolute; inset: 0; background: rgba(9, 9, 15, 0.55);
+      opacity: 0; transition: opacity 180ms ease;
       display: flex; align-items: center; justify-content: center;
     }
-    .gal-overlay svg { color: #fff; width: 32px; height: 32px; }
-    .gal-item:hover .gal-overlay { opacity: 1; }
-    .gal-item:hover img { transform: scale(1.06); }
+    .gal-overlay svg { color: #fff; width: 28px; height: 28px; }
+    @media (hover: hover) and (pointer: fine) {
+      .gal-item:hover { border-color: var(--accent-soft); }
+      .gal-item:hover .gal-overlay { opacity: 1; }
+      .gal-item:hover img.loaded { transform: scale(1.03); }
+    }
 
     /* ── Lightbox ── */
     #lightbox {
       position: fixed; inset: 0; z-index: 500;
-      background: rgba(6,8,24,.95);
-      backdrop-filter: blur(20px);
+      background: rgba(9, 9, 15, 0.94); backdrop-filter: blur(16px);
       display: none; align-items: center; justify-content: center;
       padding: 1.5rem;
     }
     #lightbox.open { display: flex; }
     #lightbox img {
-      max-width: min(90vw, 900px);
-      max-height: 90vh;
-      border-radius: 12px;
-      box-shadow: 0 30px 80px rgba(0,0,0,.7);
-      object-fit: contain;
+      max-width: min(90vw, 900px); max-height: 85dvh;
+      border-radius: 12px; object-fit: contain;
     }
-    #lb-close {
-      position: absolute; top: 1.5rem; right: 1.5rem;
-      background: var(--glass); border: 1px solid var(--stroke);
-      color: var(--fg); width: 44px; height: 44px;
-      border-radius: 50%; cursor: pointer;
-      font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
-      transition: background .2s;
+    #lb-count {
+      position: absolute; top: max(1.25rem, env(safe-area-inset-top)); left: 1.5rem;
+      font-size: 0.82rem; font-variant-numeric: tabular-nums; color: var(--muted);
     }
-    #lb-close:hover { background: rgba(255,255,255,.1); }
-    #lb-prev, #lb-next {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      background: var(--glass); border: 1px solid var(--stroke);
-      color: var(--fg); width: 48px; height: 48px;
-      border-radius: 50%; cursor: pointer;
-      font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
-      transition: background .2s;
+    #lb-close, #lb-prev, #lb-next {
+      position: absolute; background: var(--surface); border: 1px solid var(--stroke-strong);
+      color: var(--fg); width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 150ms ease;
     }
-    #lb-prev { left: 1.5rem; }
-    #lb-next { right: 1.5rem; }
-    #lb-prev:hover, #lb-next:hover { background: rgba(255,255,255,.1); }
+    #lb-close { top: max(1rem, env(safe-area-inset-top)); right: 1rem; }
+    #lb-prev, #lb-next { top: 50%; transform: translateY(-50%); }
+    #lb-prev { left: 1rem; }
+    #lb-next { right: 1rem; }
+    @media (hover: hover) and (pointer: fine) {
+      #lb-close:hover, #lb-prev:hover, #lb-next:hover { background: var(--surface-hover); }
+    }
 
     /* ── Contact ── */
     .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem; margin-top: 2.5rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 2.2rem;
     }
     @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
-    .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 0.85rem; }
     .contact-row {
-      display: flex; align-items: center; gap: 1rem;
-      padding: 1.1rem 1.3rem;
-      background: var(--glass); border: 1px solid var(--stroke);
-      border-radius: 14px;
-      transition: border-color .2s, background .2s;
+      display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem;
+      background: var(--surface); border: 1px solid var(--stroke); border-radius: 14px;
+      transition: border-color 180ms ease;
     }
-    .contact-row:hover { border-color: rgba(124,58,237,.7); background: rgba(124,58,237,.1); box-shadow: 0 0 20px rgba(124,58,237,.2); transform: translateX(4px); }
+    @media (hover: hover) and (pointer: fine) {
+      .contact-row:hover { border-color: var(--stroke-strong); }
+    }
     .contact-icon {
-      width: 42px; height: 42px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; flex-shrink: 0;
-      background: rgba(124,58,237,.15);
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      background: var(--accent-tint); color: var(--accent-soft);
     }
-    .contact-row b { display: block; font-size: .82rem; color: var(--muted); font-weight: 500; margin-bottom: .15rem; }
-    .contact-row a, .contact-row span { font-size: .95rem; font-weight: 500; }
-    .contact-row a { color: #a78bfa; }
+    .contact-row b { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-bottom: 0.1rem; }
+    .contact-row a, .contact-row span { font-size: 0.94rem; font-weight: 500; }
+    .contact-row a { color: var(--accent-soft); }
     .contact-row a:hover { text-decoration: underline; }
-    .map-placeholder {
-      border-radius: var(--radius); overflow: hidden;
-      border: 1px solid var(--stroke);
-      background: var(--bg2);
-      min-height: 280px; display: flex; align-items: center; justify-content: center;
-      flex-direction: column; gap: .8rem; color: var(--muted);
+    .contact-form {
+      background: var(--surface); border: 1px solid var(--stroke); border-radius: var(--radius);
+      padding: 1.6rem; display: flex; flex-direction: column; gap: 0.95rem;
     }
-    .map-placeholder .pin { font-size: 2.5rem; }
-    .map-placeholder p { font-size: .9rem; text-align: center; padding: 0 2rem; }
+    .contact-form h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.08rem; font-weight: 700; }
+    .contact-form label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.8rem; color: var(--muted); }
+    .contact-form input, .contact-form textarea {
+      width: 100%; background: var(--bg); color: var(--fg);
+      border: 1px solid var(--stroke-strong); border-radius: 10px;
+      padding: 0.65rem 0.8rem; font-family: inherit; font-size: 16px;
+    }
+    .contact-form textarea { min-height: 96px; resize: vertical; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    .form-msg { font-size: 0.84rem; color: var(--accent-soft); min-height: 1.2em; }
 
     /* ── Footer ── */
     footer {
       border-top: 1px solid var(--stroke);
-      padding: 2rem 0;
+      padding: 1.75rem 0 calc(1.75rem + env(safe-area-inset-bottom));
     }
     .footer-inner {
       display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 1rem;
+      flex-wrap: wrap; gap: 1rem; font-size: 0.84rem; color: var(--muted);
     }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a { color: var(--muted); font-size: .85rem; transition: color .2s; }
-    .footer-links a:hover { color: var(--fg); }
-    .footer-copy { color: var(--muted); font-size: .85rem; }
 
-    /* ── Scroll reveal ── */
+    /* ── Scroll reveal & spotlight ── */
     .reveal {
-      opacity: 0; transform: translateY(28px);
-      transition: opacity .6s ease, transform .6s ease;
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 380ms var(--ease-out), transform 380ms var(--ease-out);
     }
     .reveal.visible { opacity: 1; transform: none; }
-    .reveal-delay-1 { transition-delay: .1s; }
-    .reveal-delay-2 { transition-delay: .2s; }
-    .reveal-delay-3 { transition-delay: .3s; }
-
-    /* ── Animated gradient text ── */
-    .grad-text {
-      background: linear-gradient(90deg, var(--purple), var(--cyan), var(--pink), var(--purple));
-      background-size: 300% 100%;
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      animation: gradShift 5s linear infinite;
-    }
-    @keyframes gradShift {
-      0%   { background-position: 0% 50%; }
-      100% { background-position: 300% 50%; }
-    }
-
-    /* ── Cursor spotlight ── */
     #spotlight {
       position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background: radial-gradient(400px circle at -999px -999px, rgba(124,58,237,.22), transparent 65%);
+      background: radial-gradient(420px circle at -999px -999px, rgba(124, 58, 237, 0.14), transparent 65%);
     }
 
-    /* ── Shimmer on stat numbers ── */
-    .stat-num {
-      position: relative; overflow: hidden;
-    }
-    .stat-num::after {
-      content: '';
-      position: absolute; top: 0; left: -75%;
-      width: 50%; height: 100%;
-      background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,.35) 50%, transparent 80%);
-      animation: shimmer 3s infinite;
-      pointer-events: none;
-    }
-    @keyframes shimmer {
-      0%   { left: -75%; }
-      60%, 100% { left: 150%; }
-    }
-
-    /* ── 3D tilt service cards ── */
-    .service-card { transform-style: preserve-3d; will-change: transform; }
-
-    /* ── Gallery glow per item ── */
-    .gal-item { transition: box-shadow .3s, transform .35s; }
-    .gal-item:hover { transform: scale(1.04) translateY(-4px); }
-    .gal-item:nth-child(3n+1):hover { box-shadow: 0 0 0 2px rgba(124,58,237,.8), 0 8px 40px rgba(124,58,237,.6); }
-    .gal-item:nth-child(3n+2):hover { box-shadow: 0 0 0 2px rgba(6,182,212,.8),  0 8px 40px rgba(6,182,212,.6); }
-    .gal-item:nth-child(3n+3):hover { box-shadow: 0 0 0 2px rgba(236,72,153,.8), 0 8px 40px rgba(236,72,153,.6); }
-
-    /* ── Tag color pop on hover ── */
-    .tag {
-      transition: background .2s, border-color .2s, color .2s, transform .15s, box-shadow .2s;
-      cursor: default;
-    }
-    .tag:hover { transform: scale(1.12) translateY(-2px); }
-    .tag:nth-child(3n+1):hover  { background: rgba(124,58,237,.4); border-color: rgba(124,58,237,.8); color: #e9d5ff; box-shadow: 0 0 12px rgba(124,58,237,.5); }
-    .tag:nth-child(3n+2):hover  { background: rgba(6,182,212,.35); border-color: rgba(6,182,212,.8);  color: #a5f3fc; box-shadow: 0 0 12px rgba(6,182,212,.5); }
-    .tag:nth-child(3n+3):hover  { background: rgba(236,72,153,.35); border-color: rgba(236,72,153,.8); color: #fbcfe8; box-shadow: 0 0 12px rgba(236,72,153,.5); }
-
-    /* ── Contact row left accent bar ── */
-    .contact-row { position: relative; overflow: hidden; }
-    .contact-row::before {
-      content: ''; position: absolute; left: 0; top: 10%; bottom: 10%;
-      width: 3px; border-radius: 3px;
-      background: var(--grad);
-      transform: scaleY(0); transform-origin: center;
-      transition: transform .25s ease;
-    }
-    .contact-row:hover::before { transform: scaleY(1); }
-
-    /* ── Button ripple ── */
-    .btn { position: relative; overflow: hidden; }
-    .ripple {
-      position: absolute; border-radius: 50%;
-      transform: scale(0); animation: rippleAnim .55s linear;
-      background: rgba(255,255,255,.3);
-      pointer-events: none;
-    }
-    @keyframes rippleAnim {
-      to { transform: scale(4); opacity: 0; }
-    }
-
-    /* ── Service card glow border on hover ── */
-    .services-grid { position: relative; }
-    .service-card {
-      position: relative;
-    }
-    .service-card::before {
-      content: ''; position: absolute; inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(135deg, rgba(124,58,237,.25), rgba(6,182,212,.15));
-      opacity: 0; transition: opacity .3s;
-      pointer-events: none;
-    }
-    .service-card:hover::before { opacity: 1; }
-
-    /* ── Stats hover lift ── */
-    .stat { transition: background .25s; cursor: default; }
-    .stat:hover { background: var(--bg2); }
-
-    /* ── Divider ── */
-    .divider {
-      height: 1px; background: var(--stroke); margin: 0;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+      #spotlight { display: none; }
     }
   </style>
 </head>
-<body>
+<body id="top">
 
 <div id="progress"></div>
 <div id="spotlight" aria-hidden="true"></div>
 
-<div class="orbs" aria-hidden="true">
-  <div class="orb orb1"></div>
-  <div class="orb orb2"></div>
-  <div class="orb orb3"></div>
-</div>
-
-<!-- ── Lightbox ── -->
-<div id="lightbox" role="dialog" aria-modal="true">
-  <button id="lb-close" aria-label="Close">✕</button>
-  <button id="lb-prev" aria-label="Previous">&#8592;</button>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer">
+  <span id="lb-count"></span>
+  <button type="button" id="lb-close" aria-label="Close gallery viewer">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <button type="button" id="lb-prev" aria-label="Previous photo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+  </button>
   <img id="lb-img" src="" alt="Gallery preview" />
-  <button id="lb-next" aria-label="Next">&#8594;</button>
+  <button type="button" id="lb-next" aria-label="Next photo">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
 </div>
 
-<!-- ── Header ── -->
 <header id="header">
   <div class="container">
-    <nav>
-      <div class="brand" title="Nitish Nayak Consultancy Services">N<span>NCS</span></div>
+    <nav aria-label="Primary navigation">
+      <a class="brand" href="#top" title="Nitish Nayak Consultancy Services">N<span>NCS</span></a>
       <div class="nav-links">
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#gallery">Gallery</a>
         <a href="#contact">Contact</a>
       </div>
-      <a class="btn" href="#contact">Get in touch →</a>
+      <div class="nav-actions">
+        <a class="btn nav-cta-desktop" href="#contact">Get in touch →</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </nav>
+    <div id="mobileNav" class="mobile-drawer" hidden>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
   </div>
 </header>
 
 <main>
-  <!-- ── Hero ── -->
   <section class="hero">
     <div class="container">
       <div class="hero-inner">
         <div class="hero-badge reveal"><span class="dot"></span> Trusted Consultancy Services</div>
-        <h1 class="reveal reveal-delay-1">
-          <span class="grad-text">Nitish Nayak</span><br>Consultancy Services
+        <h1 class="reveal">
+          <span class="accent-text">Nitish Nayak</span><br>Consultancy Services
         </h1>
-        <p class="reveal reveal-delay-2">
+        <p class="reveal">
           NNCS partners with organizations across India to deliver strategic guidance, operational clarity, and technology advisory — built for real results.
         </p>
-        <div class="hero-actions reveal reveal-delay-3">
+        <div class="hero-actions reveal">
           <a class="btn" href="#contact">Start a conversation →</a>
           <a class="btn-outline" href="#services">Our services</a>
         </div>
       </div>
 
-      <div class="stats reveal reveal-delay-2">
+      <div class="stats reveal">
         <div class="stat">
-          <div class="stat-num" data-target="50">0</div>
+          <div class="stat-num" data-target="50">50+</div>
           <div class="stat-label">Clients served</div>
         </div>
         <div class="stat">
-          <div class="stat-num" data-target="8">0</div>
+          <div class="stat-num" data-target="8">8+</div>
           <div class="stat-label">Years of expertise</div>
         </div>
         <div class="stat">
-          <div class="stat-num" data-target="3">0</div>
+          <div class="stat-num" data-target="3">3+</div>
           <div class="stat-label">Core service areas</div>
         </div>
         <div class="stat">
-          <div class="stat-num" data-target="100">0</div>
-          <div class="stat-label">% client focus</div>
+          <div class="stat-num" data-target="100">100%</div>
+          <div class="stat-label">Client focus</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── Services ── -->
   <section id="services">
     <div class="container">
       <p class="section-eyebrow reveal">What we do</p>
-      <h2 class="reveal reveal-delay-1">Solutions that <span class="grad-text">actually work</span></h2>
-      <p class="section-sub reveal reveal-delay-2">Tailored to your business. Focused on impact.</p>
+      <h2 class="reveal">Solutions that <span class="accent-text">actually work</span></h2>
+      <p class="section-sub reveal">Tailored to your business. Focused on measurable impact.</p>
 
       <div class="services-grid">
         <div class="service-card reveal">
-          <div class="service-icon" style="background:rgba(124,58,237,.15)">📈</div>
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </div>
           <h3>Business Strategy</h3>
           <p>Structured planning and sharp decision-making frameworks to set your organization on the path to sustainable growth.</p>
-          <div class="arrow">Explore →</div>
+          <a class="arrow" href="#contact">Discuss strategy →</a>
         </div>
-        <div class="service-card reveal reveal-delay-1">
-          <div class="service-icon" style="background:rgba(6,182,212,.12)">⚙️</div>
+        <div class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          </div>
           <h3>Operations Consulting</h3>
           <p>Identify and eliminate inefficiencies in your processes, cutting costs and improving throughput without the guesswork.</p>
-          <div class="arrow">Explore →</div>
+          <a class="arrow" href="#contact">Streamline operations →</a>
         </div>
-        <div class="service-card reveal reveal-delay-2">
-          <div class="service-icon" style="background:rgba(236,72,153,.12)">💡</div>
+        <div class="service-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+          </div>
           <h3>Technology Advisory</h3>
           <p>Practical guidance on adopting the right tools and digital systems — without the overengineering or vendor lock-in.</p>
-          <div class="arrow">Explore →</div>
+          <a class="arrow" href="#contact">Plan tech roadmap →</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── About ── -->
   <section id="about">
     <div class="container">
       <div class="about-grid">
         <div class="about-text">
           <p class="section-eyebrow reveal">Who we are</p>
-          <h2 class="reveal reveal-delay-1">Built on clarity &amp;<br><span class="grad-text">long-term trust</span></h2>
-          <p class="reveal reveal-delay-2">Founded by Nitish Nayak, NNCS is a boutique consultancy based in Silvassa. We believe the best results come from honest analysis, clear communication, and staying committed to our clients beyond the first engagement.</p>
-          <p class="reveal reveal-delay-2">We don't chase size — we build depth. Each client relationship is treated as a long-term partnership.</p>
-          <ul class="value-list reveal reveal-delay-3">
+          <h2 class="reveal">Built on clarity &amp;<br><span class="accent-text">long-term trust</span></h2>
+          <p class="reveal">Founded by Nitish Nayak, NNCS is a boutique consultancy based in Silvassa. We believe the best results come from honest analysis, clear communication, and staying committed to our clients beyond the first engagement.</p>
+          <p class="reveal">We don't chase size — we build depth. Each client relationship is treated as a long-term partnership.</p>
+          <ul class="value-list reveal">
             <li>Clarity over complexity</li>
             <li>Accountability at every stage</li>
             <li>Results measured in outcomes, not hours</li>
             <li>Local expertise, global perspective</li>
           </ul>
         </div>
-        <div class="about-card reveal reveal-delay-2">
+        <div class="about-card reveal">
           <div class="about-card-title">Industry exposure</div>
           <div class="tag-list">
             <span class="tag">Manufacturing</span>
@@ -620,8 +530,8 @@
             <span class="tag">FMCG</span>
             <span class="tag">SMEs</span>
           </div>
-          <div class="about-card-title" style="margin-top:1.8rem">Our approach</div>
-          <p style="color:var(--muted); font-size:.92rem; line-height:1.6">
+          <div class="about-card-title" style="margin-top:1.75rem">Our approach</div>
+          <p style="color:var(--muted); font-size:0.92rem; line-height:1.6">
             We start by listening. Then we dig into the data, challenge assumptions, and build solutions that fit your reality — not a template.
           </p>
         </div>
@@ -629,50 +539,53 @@
     </div>
   </section>
 
-  <!-- ── Gallery ── -->
   <section id="gallery">
     <div class="container">
       <p class="section-eyebrow reveal">Gallery</p>
-      <h2 class="reveal reveal-delay-1">Our work &amp; <span class="grad-text">milestones</span></h2>
-
-      <div class="gallery-grid" id="galleryGrid">
-        <!-- JS generated -->
-      </div>
+      <h2 class="reveal">Our work &amp; <span class="accent-text">milestones</span></h2>
+      <div class="gallery-grid" id="galleryGrid"></div>
     </div>
   </section>
 
-  <!-- ── Contact ── -->
   <section id="contact">
     <div class="container">
       <p class="section-eyebrow reveal">Get in touch</p>
-      <h2 class="reveal reveal-delay-1">Let's start a <span class="grad-text">conversation</span></h2>
-      <p class="section-sub reveal reveal-delay-2">We're available Mon–Fri, 9:00–18:00. Reach out and we'll get back to you within one business day.</p>
+      <h2 class="reveal">Let's start a <span class="accent-text">conversation</span></h2>
+      <p class="section-sub reveal">Available Monday–Friday, 9:00–18:00 IST. Reach out and we'll respond within one business day.</p>
 
       <div class="contact-grid">
         <div class="contact-items">
           <div class="contact-row reveal">
-            <div class="contact-icon">📧</div>
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
             <div>
               <b>Email</b>
               <a href="mailto:support@nncs.in">support@nncs.in</a>
             </div>
           </div>
-          <div class="contact-row reveal reveal-delay-1">
-            <div class="contact-icon">📞</div>
+          <div class="contact-row reveal">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
             <div>
               <b>Phone / WhatsApp</b>
               <a href="tel:+917016487939">+91 7016487939</a>
             </div>
           </div>
-          <div class="contact-row reveal reveal-delay-2">
-            <div class="contact-icon">📍</div>
+          <div class="contact-row reveal">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
             <div>
               <b>Office</b>
-              <span>Silvassa, Dadra &amp; Nagar Haveli</span>
+              <span>Silvassa, Dadra &amp; Nagar Haveli — 396230</span> · <a href="https://maps.google.com/?q=Silvassa,Dadra+and+Nagar+Haveli" target="_blank" rel="noopener noreferrer">Maps</a>
             </div>
           </div>
-          <div class="contact-row reveal reveal-delay-3">
-            <div class="contact-icon">🕘</div>
+          <div class="contact-row reveal">
+            <div class="contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
             <div>
               <b>Working hours</b>
               <span>Monday – Friday, 9:00 – 18:00</span>
@@ -680,11 +593,23 @@
           </div>
         </div>
 
-        <div class="map-placeholder reveal reveal-delay-1">
-          <div class="pin">📍</div>
-          <p>Silvassa, Dadra &amp; Nagar Haveli<br>India — 396230</p>
-          <a class="btn" href="https://maps.google.com/?q=Silvassa,Dadra+and+Nagar+Haveli" target="_blank" rel="noopener">Open in Maps →</a>
-        </div>
+        <form class="contact-form reveal" id="inquiryForm">
+          <h3>Send an inquiry</h3>
+          <label>Your name
+            <input id="inqName" name="name" type="text" placeholder="Your name or company" required maxlength="100" />
+          </label>
+          <label>Email or phone
+            <input id="inqContact" name="contact" type="text" placeholder="you@company.com or +91 ..." required maxlength="100" />
+          </label>
+          <label>How can we help?
+            <textarea id="inqMsg" name="message" placeholder="Brief outline of your goal or timeline" required maxlength="1000"></textarea>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn" data-via="whatsapp">Send via WhatsApp</button>
+            <button type="submit" class="btn-outline" data-via="email">Send via Email</button>
+          </div>
+          <p class="form-msg" id="inqStatus" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
@@ -693,23 +618,35 @@
 <footer>
   <div class="container footer-inner">
     <div class="footer-copy">© <span id="year"></span> NNCS — Nitish Nayak Consultancy Services. All rights reserved.</div>
-    <div class="footer-links">
-      <a href="#">Privacy</a>
-      <a href="#">Terms</a>
-    </div>
+    <div>Silvassa, India · <a href="mailto:support@nncs.in" style="color:var(--accent-soft)">support@nncs.in</a></div>
   </div>
 </footer>
 
 <script>
-  // Year
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile navigation drawer
+  const navToggle = document.getElementById('navToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  function setMenu(open) {
+    mobileNav.hidden = !open;
+    mobileNav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  }
+  navToggle.addEventListener('click', () => setMenu(mobileNav.hidden));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !mobileNav.hidden) { setMenu(false); navToggle.focus(); }
+  });
 
   // Scroll progress
   const prog = document.getElementById('progress');
+  const headerEl = document.getElementById('header');
   window.addEventListener('scroll', () => {
-    const pct = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight) * 100;
-    prog.style.width = pct + '%';
-    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 20);
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    prog.style.width = (window.scrollY / maxScroll * 100) + '%';
+    headerEl.classList.toggle('scrolled', window.scrollY > 20);
   }, { passive: true });
 
   // Scroll reveal
@@ -718,63 +655,104 @@
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-  // Counter animation
-  function animateCounter(el) {
+  // Counter animation with 100ms stagger, respecting reduced motion
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateCounter(el, delay) {
     const target = +el.dataset.target;
     const suffix = target === 100 ? '%' : '+';
-    const step = Math.ceil(target / 40);
-    let current = 0;
-    const timer = setInterval(() => {
-      current = Math.min(current + step, target);
-      el.textContent = current + suffix;
-      if (current >= target) clearInterval(timer);
-    }, 40);
+    if (prefersReduced) { el.textContent = target + suffix; return; }
+    setTimeout(() => {
+      const step = Math.max(1, Math.ceil(target / 30));
+      let current = 0;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 30);
+    }, delay);
   }
   const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
-      if (e.isIntersecting) { animateCounter(e.target); counterObserver.unobserve(e.target); }
+      if (e.isIntersecting) {
+        const idx = Array.from(document.querySelectorAll('[data-target]')).indexOf(e.target);
+        animateCounter(e.target, Math.max(0, idx) * 100);
+        counterObserver.unobserve(e.target);
+      }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.4 });
   document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
 
-  // Gallery — build grid
-  const total = 18;
+  // Gallery — 22 images, keyboard accessible, excluding failed images from lightbox
+  const total = 22;
   const grid = document.getElementById('galleryGrid');
-  const srcs = Array.from({ length: total }, (_, i) => `images/${String(i + 1).padStart(2, '0')}.jpeg`);
-  srcs.forEach((src, i) => {
-    const wrap = document.createElement('div');
-    wrap.className = 'gal-item';
-    wrap.dataset.index = i;
-    wrap.innerHTML = `
-      <img loading="lazy" decoding="async" src="${src}" alt="Gallery image ${i + 1}" />
-      <div class="gal-overlay">
+  const items = [];
+  let lastTrigger = null;
+
+  for (let i = 0; i < total; i++) {
+    const src = `images/${String(i + 1).padStart(2, '0')}.jpeg`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gal-item';
+    btn.setAttribute('aria-label', `Open gallery photo ${i + 1}`);
+    btn.innerHTML = `
+      <img loading="lazy" decoding="async" src="${src}" alt="NNCS milestone photo ${i + 1}" />
+      <div class="gal-overlay" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
       </div>`;
-    wrap.querySelector('img').addEventListener('load', function() { this.classList.add('loaded'); });
-    wrap.querySelector('img').addEventListener('error', function() { wrap.style.display = 'none'; });
-    wrap.addEventListener('click', () => openLightbox(i));
-    grid.appendChild(wrap);
-  });
+    const entry = { src, btn, failed: false };
+    items.push(entry);
+    const img = btn.querySelector('img');
+    img.addEventListener('load', () => img.classList.add('loaded'));
+    img.addEventListener('error', () => { entry.failed = true; btn.style.display = 'none'; });
+    btn.addEventListener('click', () => { lastTrigger = btn; openLightboxBySrc(src); });
+    grid.appendChild(btn);
+  }
 
   // Lightbox
   const lb = document.getElementById('lightbox');
   const lbImg = document.getElementById('lb-img');
+  const lbCount = document.getElementById('lb-count');
+  const lbClose = document.getElementById('lb-close');
   let lbIndex = 0;
-  const validSrcs = srcs.slice();
+  let touchStartX = null;
 
-  function openLightbox(i) {
-    lbIndex = i; lbImg.src = validSrcs[i]; lb.classList.add('open');
+  function activeSrcs() { return items.filter(x => !x.failed).map(x => x.src); }
+  function renderLightbox() {
+    const list = activeSrcs();
+    if (!list.length) return;
+    lbIndex = ((lbIndex % list.length) + list.length) % list.length;
+    lbImg.src = list[lbIndex];
+    lbCount.textContent = `${lbIndex + 1} / ${list.length}`;
+  }
+  function openLightboxBySrc(src) {
+    const list = activeSrcs();
+    const idx = list.indexOf(src);
+    if (idx === -1) return;
+    lbIndex = idx;
+    renderLightbox();
+    lb.classList.add('open');
     document.body.style.overflow = 'hidden';
+    lbClose.focus();
   }
-  function closeLightbox() { lb.classList.remove('open'); document.body.style.overflow = ''; }
-  function lbStep(dir) {
-    lbIndex = (lbIndex + dir + validSrcs.length) % validSrcs.length;
-    lbImg.src = validSrcs[lbIndex];
+  function closeLightbox() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
   }
-  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  function lbStep(dir) { lbIndex += dir; renderLightbox(); }
+
+  lbClose.addEventListener('click', closeLightbox);
   document.getElementById('lb-prev').addEventListener('click', () => lbStep(-1));
   document.getElementById('lb-next').addEventListener('click', () => lbStep(1));
   lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+  lb.addEventListener('touchstart', e => { touchStartX = e.touches[0]?.clientX ?? null; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (touchStartX === null) return;
+    const dx = (e.changedTouches[0]?.clientX ?? touchStartX) - touchStartX;
+    touchStartX = null;
+    if (dx > 45) lbStep(-1);
+    else if (dx < -45) lbStep(1);
+  });
   document.addEventListener('keydown', e => {
     if (!lb.classList.contains('open')) return;
     if (e.key === 'Escape') closeLightbox();
@@ -782,46 +760,50 @@
     if (e.key === 'ArrowRight') lbStep(1);
   });
 
-  // Cursor spotlight — smooth lerp
-  const spotlight = document.getElementById('spotlight');
-  let mx = -999, my = -999, sx = -999, sy = -999;
-  function lerpSpotlight() {
-    sx += (mx - sx) * 0.1;
-    sy += (my - sy) * 0.1;
-    spotlight.style.background =
-      `radial-gradient(400px circle at ${sx}px ${sy}px, rgba(124,58,237,.22), transparent 65%)`;
-    requestAnimationFrame(lerpSpotlight);
-  }
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-  lerpSpotlight();
+  // Contact inquiry form (WhatsApp / Email)
+  let via = 'whatsapp';
+  document.querySelectorAll('#inquiryForm button[data-via]').forEach(b => {
+    b.addEventListener('click', () => { via = b.dataset.via; });
+  });
+  document.getElementById('inquiryForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('inqName').value.trim();
+    const contact = document.getElementById('inqContact').value.trim();
+    const msg = document.getElementById('inqMsg').value.trim();
+    const status = document.getElementById('inqStatus');
+    if (!name || !contact || !msg) {
+      status.textContent = 'Please fill in all fields.';
+      return;
+    }
+    const body = `Hello NNCS,\n\nName: ${name}\nContact: ${contact}\n\n${msg}`;
+    if (via === 'email') {
+      status.textContent = 'Opening email client…';
+      window.location.href = `mailto:support@nncs.in?subject=${encodeURIComponent(`Consultancy inquiry from ${name}`)}&body=${encodeURIComponent(body)}`;
+    } else {
+      status.textContent = 'Opening WhatsApp…';
+      window.open(`https://wa.me/917016487939?text=${encodeURIComponent(body)}`, '_blank', 'noopener');
+    }
+  });
 
-  // 3D tilt on service cards
-  document.querySelectorAll('.service-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width  - 0.5;
-      const y = (e.clientY - r.top)  / r.height - 0.5;
-      card.style.transform = `perspective(500px) rotateY(${x * 18}deg) rotateX(${-y * 18}deg) translateZ(12px) scale(1.02)`;
+  // Cursor spotlight — dirty-flag rAF loop
+  if (!prefersReduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const spotlight = document.getElementById('spotlight');
+    let mx = -999, my = -999, sx = -999, sy = -999, rafId = null;
+    function tick() {
+      sx += (mx - sx) * 0.14;
+      sy += (my - sy) * 0.14;
+      spotlight.style.background = `radial-gradient(420px circle at ${sx}px ${sy}px, rgba(124, 58, 237, 0.14), transparent 65%)`;
+      if (Math.abs(mx - sx) > 0.5 || Math.abs(my - sy) > 0.5) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      if (!rafId) rafId = requestAnimationFrame(tick);
     }, { passive: true });
-    card.addEventListener('mouseleave', () => {
-      card.style.transition = 'transform .4s ease';
-      card.style.transform = '';
-      setTimeout(() => card.style.transition = '', 400);
-    });
-  });
-
-  // Button ripple
-  document.querySelectorAll('.btn').forEach(btn => {
-    btn.addEventListener('click', e => {
-      const r = btn.getBoundingClientRect();
-      const size = Math.max(r.width, r.height);
-      const el = document.createElement('span');
-      el.className = 'ripple';
-      el.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size/2}px;top:${e.clientY - r.top - size/2}px`;
-      btn.appendChild(el);
-      el.addEventListener('animationend', () => el.remove());
-    });
-  });
+  }
 </script>
 </body>
 </html>
