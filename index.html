@@ -6,9 +6,27 @@
   <title>NNCS — Nitish Nayak Consultancy Services</title>
   <meta name="description" content="NNCS provides professional consultancy services to help businesses streamline operations and grow." />
   <meta name="theme-color" content="#09090f" />
+  <link rel="canonical" href="https://nncs.in/" />
   <meta property="og:title" content="NNCS — Nitish Nayak Consultancy Services" />
   <meta property="og:description" content="Strategic guidance, operational clarity, and practical technology advisory across India." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nncs.in/" />
+  <meta property="og:image" content="https://nncs.in/images/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "NNCS — Nitish Nayak Consultancy Services",
+    "url": "https://nncs.in/",
+    "email": "support@nncs.in",
+    "telephone": "+91 7016487939",
+    "areaServed": "India",
+    "image": "https://nncs.in/images/og.jpg"
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='18' fill='white'%3EN%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -268,8 +286,9 @@
       overflow: hidden; cursor: pointer; position: relative;
       transition: border-color 180ms ease, transform 200ms var(--ease-out);
     }
+    .gal-item picture { display: block; }
     .gal-item img {
-      width: 100%; display: block;
+      width: 100%; height: auto; display: block;
       filter: blur(8px); transform: scale(1.03);
       transition: filter 350ms var(--ease-out), transform 250ms var(--ease-out);
     }
@@ -684,18 +703,30 @@
 
   // Gallery — 22 images, keyboard accessible, excluding failed images from lightbox
   const total = 22;
+  const thumbDims = [
+    [600, 451], [600, 1067], [600, 451], [600, 800], [600, 800], [600, 800],
+    [600, 800], [600, 797], [600, 1067], [600, 300], [600, 1326], [600, 800],
+    [600, 1067], [600, 800], [600, 800], [600, 800], [600, 800], [600, 800],
+    [600, 600], [600, 800], [600, 600], [600, 800]
+  ];
   const grid = document.getElementById('galleryGrid');
   const items = [];
   let lastTrigger = null;
 
   for (let i = 0; i < total; i++) {
-    const src = `images/${String(i + 1).padStart(2, '0')}.jpeg`;
+    const num = String(i + 1).padStart(2, '0');
+    const src = `images/${num}.jpeg`;
+    const thumb = `images/thumbs/${num}.webp`;
+    const [w, h] = thumbDims[i];
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'gal-item';
     btn.setAttribute('aria-label', `Open gallery photo ${i + 1}`);
     btn.innerHTML = `
-      <img loading="lazy" decoding="async" src="${src}" alt="NNCS milestone photo ${i + 1}" />
+      <picture>
+        <source type="image/webp" srcset="${thumb}" />
+        <img loading="lazy" decoding="async" src="${src}" width="${w}" height="${h}" alt="NNCS milestone photo ${i + 1}" />
+      </picture>
       <div class="gal-overlay" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
       </div>`;
