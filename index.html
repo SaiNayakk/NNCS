@@ -28,10 +28,19 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='18' fill='white'%3EN%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <style>
+    @font-face {
+      font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap;
+      src: url(fonts/inter-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Space Grotesk'; font-style: normal; font-weight: 500 700; font-display: swap;
+      src: url(fonts/space-grotesk-latin.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
     :root {
       --bg: #09090f;
       --surface: #11121c;
@@ -68,9 +77,10 @@
 
     /* ── Scroll progress ── */
     #progress {
-      position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+      position: fixed; top: 0; left: 0; height: 2px; width: 100%;
       background: var(--accent-soft); z-index: 200;
-      transition: width 100ms linear;
+      transform: scaleX(0); transform-origin: left; will-change: transform;
+      transition: transform 100ms linear;
     }
 
     /* ── Layout ── */
@@ -388,10 +398,14 @@
       opacity: 0; transform: translateY(18px);
       transition: opacity 380ms var(--ease-out), transform 380ms var(--ease-out);
     }
+    /* Hero still slides in, but is never hidden: it paints without waiting for the script */
+    .hero .reveal { opacity: 1; }
     .reveal.visible { opacity: 1; transform: none; }
     #spotlight {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background: radial-gradient(420px circle at -999px -999px, rgba(124, 58, 237, 0.14), transparent 65%);
+      position: fixed; top: -420px; left: -420px; width: 840px; height: 840px;
+      pointer-events: none; z-index: 0;
+      background: radial-gradient(420px circle, rgba(124, 58, 237, 0.14), transparent 65%);
+      transform: translate3d(-999px, -999px, 0); will-change: transform;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -662,11 +676,20 @@
   // Scroll progress
   const prog = document.getElementById('progress');
   const headerEl = document.getElementById('header');
-  window.addEventListener('scroll', () => {
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    prog.style.width = (window.scrollY / maxScroll * 100) + '%';
-    headerEl.classList.toggle('scrolled', window.scrollY > 20);
-  }, { passive: true });
+  let maxScroll = 1;
+  function onScroll() {
+    const y = window.scrollY;
+    prog.style.transform = `scaleX(${Math.min(1, Math.max(0, y / maxScroll))})`;
+    headerEl.classList.toggle('scrolled', y > 20);
+  }
+  // Page height is only read when it can change, not on every scroll event
+  function measure() {
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    onScroll();
+  }
+  new ResizeObserver(measure).observe(document.body);
+  window.addEventListener('resize', measure);
+  window.addEventListener('scroll', onScroll, { passive: true });
 
   // Scroll reveal
   const observer = new IntersectionObserver((entries) => {
@@ -754,6 +777,10 @@
     lbIndex = ((lbIndex % list.length) + list.length) % list.length;
     lbImg.src = list[lbIndex];
     lbCount.textContent = `${lbIndex + 1} / ${list.length}`;
+    // Once this photo is in, fetch its neighbours so next/previous are instant
+    lbImg.onload = () => [1, -1].forEach(d => {
+      new Image().src = list[(lbIndex + d + list.length) % list.length];
+    });
   }
   function openLightboxBySrc(src) {
     const list = activeSrcs();
@@ -823,7 +850,7 @@
     function tick() {
       sx += (mx - sx) * 0.14;
       sy += (my - sy) * 0.14;
-      spotlight.style.background = `radial-gradient(420px circle at ${sx}px ${sy}px, rgba(124, 58, 237, 0.14), transparent 65%)`;
+      spotlight.style.transform = `translate3d(${sx}px, ${sy}px, 0)`;
       if (Math.abs(mx - sx) > 0.5 || Math.abs(my - sy) > 0.5) {
         rafId = requestAnimationFrame(tick);
       } else {
